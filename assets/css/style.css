@@ -742,15 +742,33 @@ a {
     color: #ffffff;
 }
 
-.lsf-triptych-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    align-items: stretch;
+.lsf-quotes-carousel-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.lsf-triptych-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 12px 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    flex: 1;
+}
+
+.lsf-triptych-track::-webkit-scrollbar {
+    display: none;
 }
 
 .lsf-quote-card {
     margin: 0;
+    flex: 0 0 calc((100% - 48px) / 3);
+    scroll-snap-align: start;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(197, 163, 101, 0.22);
     border-radius: 10px;
@@ -760,6 +778,50 @@ a {
     flex-direction: column;
     justify-content: center;
     transition: var(--transition-smooth);
+}
+
+.lsf-quotes-arrow {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 163, 101, 0.45);
+    background: rgba(16, 29, 11, 0.85);
+    color: var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.lsf-quotes-arrow:hover {
+    background: var(--color-accent);
+    color: #101d0b;
+}
+
+.lsf-quotes-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.lsf-quotes-dots button {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(197, 163, 101, 0.3);
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.lsf-quotes-dots button.is-active {
+    background: var(--color-accent);
+    width: 24px;
+    border-radius: 10px;
 }
 
 .lsf-quote-card.featured {
@@ -823,8 +885,11 @@ a {
 }
 
 @media (max-width: 960px) {
-    .lsf-triptych-grid {
-        grid-template-columns: 1fr;
+    .lsf-quote-card {
+        flex: 0 0 86%;
+    }
+    .lsf-quotes-arrow {
+        display: none;
     }
     .lsf-quote-card.featured {
         transform: none;

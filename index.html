@@ -517,30 +517,69 @@ window.lsfHeroData = function() {
     </section>
 
     <!-- ==========================================================================
-         2B. TRITTICO POETICO: LE PAROLE DI ROSSELLA PEZZINO DE GERONIMO
+         2B. CAROSELLO POETICO (5 ESPRESSIONI): LE PAROLE DI ROSSELLA PEZZINO DE GERONIMO
          ========================================================================== -->
-    <section id="visione" class="lsf-quotes-triptych">
+    <section id="visione" class="lsf-quotes-triptych" x-data="{
+        activeQuote: 0,
+        total: 5,
+        scrollToQuote(idx) {
+            this.activeQuote = (idx + this.total) % this.total;
+            const track = this.$refs.quoteTrack;
+            const card = track && track.children[this.activeQuote];
+            if (card) {
+                track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+            }
+        }
+    }">
         <div class="lsf-container">
             <div class="lsf-triptych-header">
                 <span class="lsf-eyebrow">LA VISIONE E L’ANIMA DEL PARCO</span>
                 <h2 class="lsf-heading-lg">Un incontro tra natura, anima e immaginazione</h2>
             </div>
 
-            <div class="lsf-triptych-grid">
-                <blockquote class="lsf-quote-card">
-                    <span class="quote-mark">“</span>
-                    <p>Il Giardino è un’eccezionale metafora che invita ad un viaggio introspettivo che ha il potere di fare emergere e portare in superficie la nostra parte più intima e profonda.</p>
-                </blockquote>
+            <div class="lsf-quotes-carousel-wrap">
+                <button type="button" class="lsf-quotes-arrow prev" @click="scrollToQuote(activeQuote - 1)" aria-label="Citazione precedente">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
 
-                <blockquote class="lsf-quote-card featured">
-                    <span class="quote-mark">“</span>
-                    <p>È un incontro tra natura e immaginazione. Un intreccio tra lo spazio fuori di noi e quello dentro di noi.</p>
-                </blockquote>
+                <div class="lsf-triptych-track" x-ref="quoteTrack">
+                    <blockquote class="lsf-quote-card" :class="{ 'featured': activeQuote === 0 }">
+                        <span class="quote-mark">“</span>
+                        <p>Il Giardino è un’eccezionale metafora che invita ad un viaggio introspettivo che ha il potere di fare emergere e portare in superficie la nostra parte più intima e profonda.</p>
+                    </blockquote>
 
-                <blockquote class="lsf-quote-card">
-                    <span class="quote-mark">“</span>
-                    <p>Il giardino ci affascina perché ci parla, ci rispecchia e ci coinvolge perché è allegoria della corrispondenza tra il nostro esistere ed il ciclo universale della vita, in cui inseminazione, nascita, sviluppo, maturazione, avvizzimento, caduta, altro non sono che le espressioni delle nostre personali stagioni del vivere.”</p>
-                </blockquote>
+                    <blockquote class="lsf-quote-card" :class="{ 'featured': activeQuote === 1 }">
+                        <span class="quote-mark">“</span>
+                        <p>È un incontro tra natura e immaginazione. Un intreccio tra lo spazio fuori di noi e quello dentro di noi.</p>
+                    </blockquote>
+
+                    <blockquote class="lsf-quote-card" :class="{ 'featured': activeQuote === 2 }">
+                        <span class="quote-mark">“</span>
+                        <p>Il giardino ci affascina perché ci parla, ci rispecchia e ci coinvolge perché è allegoria della corrispondenza tra il nostro esistere ed il ciclo universale della vita, in cui inseminazione, nascita, sviluppo, maturazione, avvizzimento, caduta, altro non sono che le espressioni delle nostre personali stagioni del vivere.</p>
+                    </blockquote>
+
+                    <blockquote class="lsf-quote-card" :class="{ 'featured': activeQuote === 3 }">
+                        <span class="quote-mark">“</span>
+                        <p>Il giardino è uno specchio dell’anima, non una stanza da riempire ma un mondo da scoprire.</p>
+                    </blockquote>
+
+                    <blockquote class="lsf-quote-card" :class="{ 'featured': activeQuote === 4 }">
+                        <span class="quote-mark">“</span>
+                        <p>Il giardino è come il mare, una sostanza viva, profumata e intensa in cui immergersi e uscire diversi da prima.</p>
+                    </blockquote>
+                </div>
+
+                <button type="button" class="lsf-quotes-arrow next" @click="scrollToQuote(activeQuote + 1)" aria-label="Citazione successiva">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+
+            <div class="lsf-quotes-dots" aria-label="Seleziona citazione">
+                <button type="button" :class="{ 'is-active': activeQuote === 0 }" @click="scrollToQuote(0)" aria-label="Citazione 1"></button>
+                <button type="button" :class="{ 'is-active': activeQuote === 1 }" @click="scrollToQuote(1)" aria-label="Citazione 2"></button>
+                <button type="button" :class="{ 'is-active': activeQuote === 2 }" @click="scrollToQuote(2)" aria-label="Citazione 3"></button>
+                <button type="button" :class="{ 'is-active': activeQuote === 3 }" @click="scrollToQuote(3)" aria-label="Citazione 4"></button>
+                <button type="button" :class="{ 'is-active': activeQuote === 4 }" @click="scrollToQuote(4)" aria-label="Citazione 5"></button>
             </div>
 
             <div class="lsf-triptych-author">
